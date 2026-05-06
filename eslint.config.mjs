@@ -1,0 +1,35 @@
+import { dirname } from 'path'
+import { fileURLToPath } from 'url'
+import { FlatCompat } from '@eslint/eslintrc'
+import prettier from 'eslint-plugin-prettier'
+import eslintConfigPrettier from 'eslint-config-prettier'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
+
+const compat = new FlatCompat({
+  baseDirectory: __dirname,
+})
+
+const eslintConfig = [
+  ...compat.extends(
+    'next/core-web-vitals',
+    'next/typescript',
+    // 'plugin:prettier/recommended',
+  ),
+  {
+    plugins: {
+      prettier: prettier,
+    },
+    rules: {
+      'react/no-unescaped-entities': 'off',
+      'prettier/prettier': 'error',
+      'prettier': {
+        endOfLine: 'lf',
+      },
+      ...eslintConfigPrettier.rules,
+    },
+  },
+]
+
+export default eslintConfig

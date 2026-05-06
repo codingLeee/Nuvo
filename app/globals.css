@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff;
+  --foreground: #fff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141115;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-harmonyos), Arial, Helvetica, sans-serif;
+}
+
+.header-shadow {
+  box-shadow: 0px 0.5px 12px 0px #D30EFF47;
+}
+
+.gradient-text:hover {
+  background: linear-gradient(156.98deg, #FF74F6 19.73%, #FF0EDF 49.63%, #A51DFF 80.14%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.term-gradient-text {
+  background: linear-gradient(180deg, #FF74F6 47.98%, #FF0EDF 60.44%, #A51DFF 73.15%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home-story-text {
+  background: linear-gradient(180deg, #96879C -5.53%, #FFFFFF 45.42%, #96879C 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.font-demo {
+  font-family: var(--font-demo), Arial, Helvetica, sans-serif;
+}
+
+.learn-more-icon {
+  background-image: url('/assets/svg/learn-more.svg');
+}
+
+.learn-more-icon:hover {
+  background-image: url('/assets/svg/learn-more-hover.svg');
+}
